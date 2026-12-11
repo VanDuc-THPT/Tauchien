@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>SPACE WAR: GALAXY DOMINATOR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ LOADING ============ -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-wrap">
+      <div class="logo-title">SPACE WAR</div>
+      <div class="logo-sub">GALAXY DOMINATOR</div>
+      <div class="loading-bar-outer"><div class="loading-bar-inner" id="loadingBar"></div></div>
+      <div class="loading-text" id="loadingText">Đang khởi tạo vũ trụ...</div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="screen-menu" class="screen">
+    <canvas id="bgCanvas"></canvas>
+    <div class="topbar">
+      <div class="currency-pill"><span class="ic ic-gold"></span><span id="hudGold">0</span></div>
+      <div class="currency-pill"><span class="ic ic-diamond"></span><span id="hudDiamond">0</span></div>
+      <div class="currency-pill"><span class="ic ic-energy"></span><span id="hudEnergy">0</span></div>
+      <div class="level-pill">Cấp <span id="hudLevel">1</span></div>
+    </div>
+
+    <div class="menu-center">
+      <div class="game-logo">
+        <div class="game-logo-main">SPACE WAR</div>
+        <div class="game-logo-sub">GALAXY DOMINATOR</div>
+      </div>
+      <div class="current-ship-card" id="currentShipCard">
+        <canvas id="shipPreviewCanvas" width="160" height="160"></canvas>
+        <div class="ship-name" id="hudShipName">Tàu Tiên Phong</div>
+      </div>
+    </div>
+
+    <div class="menu-actions">
+      <button class="btn btn-primary btn-huge" id="btnStart">▶ BẮT ĐẦU</button>
+      <div class="menu-grid">
+        <button class="btn btn-menu" data-screen="modes">CHẾ ĐỘ CHƠI</button>
+        <button class="btn btn-menu" data-screen="hangar">HANGAR</button>
+        <button class="btn btn-menu" data-screen="upgrade">NÂNG CẤP</button>
+        <button class="btn btn-menu" data-screen="shop">CỬA HÀNG</button>
+        <button class="btn btn-menu" data-screen="skins">SKIN</button>
+        <button class="btn btn-menu" data-screen="missions">NHIỆM VỤ</button>
+        <button class="btn btn-menu" data-screen="achievements">THÀNH TỰU</button>
+        <button class="btn btn-menu" data-screen="info">THÔNG TIN</button>
+      </div>
+      <button class="btn btn-icon-only" id="btnSettings" title="Cài đặt">⚙</button>
+    </div>
+  </div>
+
+  <!-- ============ MODES ============ -->
+  <div id="screen-modes" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>CHẾ ĐỘ CHƠI</h2></div>
+    <div class="list-scroll" id="modesList"></div>
+  </div>
+
+  <!-- ============ HANGAR ============ -->
+  <div id="screen-hangar" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>HANGAR - KHO TÀU</h2></div>
+    <div class="hangar-wrap">
+      <div class="hangar-preview">
+        <canvas id="hangarPreviewCanvas" width="220" height="220"></canvas>
+        <div class="hangar-ship-name" id="hangarShipName">-</div>
+        <div class="hangar-ship-rarity" id="hangarShipRarity">-</div>
+        <div class="hangar-stats" id="hangarStats"></div>
+        <div class="hangar-actions">
+          <button class="btn btn-small" id="btnCompareShip">SO SÁNH</button>
+          <button class="btn btn-small" id="btnSkillShip">KỸ NĂNG TÀU</button>
+          <button class="btn btn-primary btn-small" id="btnEquipBuyShip">TRANG BỊ</button>
+        </div>
+      </div>
+      <div class="list-scroll hangar-list" id="hangarList"></div>
+    </div>
+  </div>
+
+  <!-- ============ UPGRADE ============ -->
+  <div id="screen-upgrade" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>NÂNG CẤP</h2></div>
+    <div class="list-scroll" id="upgradeList"></div>
+  </div>
+
+  <!-- ============ SHOP ============ -->
+  <div id="screen-shop" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>CỬA HÀNG</h2></div>
+    <div class="tabs" id="shopTabs">
+      <button class="tab active" data-tab="ships">Tàu</button>
+      <button class="tab" data-tab="paint">Màu sơn</button>
+      <button class="tab" data-tab="bullet">Hiệu ứng đạn</button>
+      <button class="tab" data-tab="engine">Hiệu ứng động cơ</button>
+      <button class="tab" data-tab="drone">Drone</button>
+      <button class="tab" data-tab="booster">Vật phẩm</button>
+      <button class="tab" data-tab="bundle">Gói</button>
+    </div>
+    <div class="list-scroll" id="shopList"></div>
+  </div>
+
+  <!-- ============ SKINS ============ -->
+  <div id="screen-skins" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>SKIN TÀU</h2></div>
+    <div class="list-scroll" id="skinsList"></div>
+  </div>
+
+  <!-- ============ MISSIONS ============ -->
+  <div id="screen-missions" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>NHIỆM VỤ</h2></div>
+    <div class="tabs" id="missionTabs">
+      <button class="tab active" data-tab="daily">Hằng ngày</button>
+      <button class="tab" data-tab="long">Dài hạn</button>
+    </div>
+    <div class="list-scroll" id="missionsList"></div>
+  </div>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <div id="screen-achievements" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>THÀNH TỰU</h2></div>
+    <div class="list-scroll" id="achievementsList"></div>
+  </div>
+
+  <!-- ============ INFO ============ -->
+  <div id="screen-info" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>THÔNG TIN</h2></div>
+    <div class="tabs" id="infoTabs">
+      <button class="tab active" data-tab="stats">Thống kê</button>
+      <button class="tab" data-tab="howto">Hướng dẫn chơi</button>
+      <button class="tab" data-tab="controls">Điều khiển</button>
+      <button class="tab" data-tab="skillguide">Kỹ năng</button>
+    </div>
+    <div class="list-scroll" id="infoList"></div>
+  </div>
+
+  <!-- ============ SETTINGS ============ -->
+  <div id="screen-settings" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="menu">←</button><h2>CÀI ĐẶT</h2></div>
+    <div class="list-scroll" id="settingsList"></div>
+  </div>
+
+  <!-- ============ MODE SETUP (ship select before play) ============ -->
+  <div id="screen-modesetup" class="screen sub-screen">
+    <div class="sub-header"><button class="btn-back" data-back="modes">←</button><h2 id="modeSetupTitle">BẮT ĐẦU</h2></div>
+    <div class="modesetup-wrap">
+      <div class="modesetup-desc" id="modeSetupDesc"></div>
+      <div class="list-scroll" id="modeSetupShipList"></div>
+      <button class="btn btn-primary btn-huge" id="btnLaunch">XUẤT KÍCH</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME (gameplay canvas) ============ -->
+  <div id="screen-game" class="screen">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="hud-top">
+      <button class="hud-btn" id="btnPause">❚❚</button>
+      <div class="hud-wave" id="hudWaveLabel">WAVE 1/10</div>
+      <div class="hud-hp-wrap">
+        <div class="hud-hp-bar"><div class="hud-hp-fill" id="hudHpFill"></div></div>
+        <div class="hud-hp-text"><span id="hudHpText">100/100</span> <span id="hudLives">❤❤❤</span></div>
+      </div>
+    </div>
+    <div class="hud-score">
+      <div>Điểm: <span id="hudScore">0</span></div>
+      <div class="combo-text" id="hudCombo"></div>
+    </div>
+
+    <div class="wave-banner" id="waveBanner"></div>
+    <div class="boss-hp-wrap" id="bossHpWrap">
+      <div class="boss-name" id="bossNameLabel"></div>
+      <div class="boss-hp-bar"><div class="boss-hp-fill" id="bossHpFill"></div></div>
+      <div class="boss-phase" id="bossPhaseLabel"></div>
+    </div>
+
+    <div class="skill-bar" id="skillBar"></div>
+
+    <button class="fire-toggle-btn" id="btnFireToggle" title="Bật/tắt chế độ bắn (phím Space)">🔫</button>
+
+    <div class="touch-pad" id="touchPad"></div>
+
+    <div class="pause-overlay" id="pauseOverlay">
+      <div class="pause-card">
+        <h2>TẠM DỪNG</h2>
+        <button class="btn btn-primary" id="btnResume">TIẾP TỤC</button>
+        <button class="btn" id="btnRestartRun">CHƠI LẠI</button>
+        <button class="btn" id="btnQuitRun">THOÁT VỀ MENU</button>
+      </div>
+    </div>
+
+    <div class="result-overlay" id="resultOverlay">
+      <div class="result-card">
+        <h2 id="resultTitle">CHIẾN THẮNG</h2>
+        <div class="result-stats" id="resultStats"></div>
+        <button class="btn btn-primary" id="btnResultContinue">TIẾP TỤC</button>
+        <button class="btn" id="btnResultMenu">VỀ MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOASTS / MODALS ============ -->
+  <div id="toastHost"></div>
+  <div id="modalHost"></div>
+
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/save.js"></script>
+<script src="js/data-enemies.js"></script>
+<script src="js/data-ships.js"></script>
+<script src="js/data-bosses.js"></script>
+<script src="js/data-skills.js"></script>
+<script src="js/data-upgrades.js"></script>
+<script src="js/data-misc.js"></script>
+<script src="js/waves.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
